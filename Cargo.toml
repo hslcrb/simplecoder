@@ -1,0 +1,20 @@
+[package]
+name = "simplecoder"
+version = "1.0.0"
+edition = "2021"
+description = "A very simple password-based file encryptor (AES-256-GCM + Argon2id)"
+license = "MIT"
+
+[dependencies]
+aes-gcm = { version = "0.10", features = ["stream"] }
+argon2 = "0.5"
+rand_core = { version = "0.6", features = ["getrandom"] }
+rpassword = "7"
+zeroize = "1"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
